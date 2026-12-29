@@ -1,4 +1,5 @@
 :root {
+    color-scheme: dark;
     /* DARK THEME PALETTE */
 
     --bg-main: #0C0C0E;
@@ -48,6 +49,7 @@
 }
 
 :root[data-theme="light"] {
+    color-scheme: light;
     /* LIGHT THEME PALETTE (WARM PAPER) */
 
     --bg-main: #F4F1EA;

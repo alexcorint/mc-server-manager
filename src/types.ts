@@ -57,6 +57,92 @@ export interface ModConfigFileContent {
   raw: string;
 }
 
+export interface LocalProfileInfo {
+  id: string;
+  name: string;
+  launcher: "modrinth" | "curseforge" | "custom" | string;
+  profile_dir: string;
+  mods_dir: string;
+  loader: string | null;
+  mc_version: string | null;
+  mod_count: number;
+}
+
+export interface ProfileModCompareItem {
+  file_name: string;
+  name: string;
+  version: string;
+  status: "new" | "update" | "same" | string;
+  client_only: boolean;
+  server_side: string | null;
+  icon_url: string | null;
+  server_file_name: string | null;
+  server_version: string | null;
+}
+
+export interface ProfileServerOnlyItem {
+  file_name: string;
+  name: string;
+  version: string;
+  enabled: boolean;
+  icon_url: string | null;
+}
+
+export interface ProfileComparison {
+  mods_dir: string;
+  items: ProfileModCompareItem[];
+  server_only: ProfileServerOnlyItem[];
+}
+
+export interface ProfileImportResult {
+  copied: number;
+  disabled: number;
+  mods: ModInfo[];
+}
+
+export type ServerLoaderKind = "vanilla" | "neoforge" | "fabric" | "paper";
+
+export interface JavaInfo {
+  available: boolean;
+  version: string | null;
+  major: number | null;
+  raw: string | null;
+}
+
+export interface ServerSetupStatus {
+  server_dir: string;
+  exists: boolean;
+  is_empty: boolean;
+  needs_setup: boolean;
+  java: JavaInfo;
+  sys_ram_total_mb: number;
+}
+
+export interface CreateServerRequest {
+  loader: ServerLoaderKind;
+  mc_version: string;
+  loader_version: string | null;
+  motd: string;
+  port: number;
+  max_players: number;
+  gamemode: string;
+  difficulty: string;
+  online_mode: boolean;
+  xms_mb: number;
+  xmx_mb: number;
+  accept_eula: boolean;
+}
+
+export interface CreateServerProgress {
+  busy: boolean;
+  phase: string;
+  percent: number;
+  message: string;
+  done: boolean;
+  error: string | null;
+  loader: ServerLoaderKind | null;
+}
+
 export interface ServerInfo {
   server_dir: string;
   local_ip: string;
@@ -68,6 +154,7 @@ export interface ServerInfo {
   ram_allocated_gb: number;
   mods: ModInfo[];
   launch_args_file: string | null;
+  launch_jar?: string | null;
 }
 
 export interface MetricsSnapshot {

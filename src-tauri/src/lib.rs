@@ -1,8 +1,9 @@
 use mcserver_core::{
-    BackupEntry, BackupKind, BackupOverview, BackupSettings, GameRuleEntry, JvmArgsData,
-    ModConfigDiscovery, ModConfigFileContent, ModInfo, ModSyncSummary, PlayerManagementData,
-    PropertyEntry, ServerEvent, ServerInfo, ServerManager, ServerPropertiesData, ServerSnapshot,
-    ServerState,
+    BackupEntry, BackupKind, BackupOverview, BackupSettings, CreateServerRequest, GameRuleEntry,
+    JvmArgsData, LocalProfileInfo, ModConfigDiscovery, ModConfigFileContent, ModInfo,
+    ModSyncSummary, PlayerManagementData, ProfileComparison, ProfileImportResult, PropertyEntry,
+    ServerEvent, ServerInfo, ServerLoaderKind, ServerManager, ServerPropertiesData,
+    ServerSetupStatus, ServerSnapshot, ServerState,
 };
 use serde::Serialize;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -31,6 +32,36 @@ struct SavePropertiesResponse {
 struct SaveJvmArgsResponse {
     jvm: JvmArgsData,
     info: ServerInfo,
+}
+
+#[tauri::command]
+async fn get_setup_status(manager: State<'_, ServerManager>) -> Result<ServerSetupStatus, String> {
+    Ok(manager.get_setup_status().await)
+}
+
+#[tauri::command]
+async fn fetch_mc_versions(
+    manager: State<'_, ServerManager>,
+    loader: ServerLoaderKind,
+) -> Result<Vec<String>, String> {
+    manager.fetch_mc_versions(loader).await
+}
+
+#[tauri::command]
+async fn fetch_loader_versions(
+    manager: State<'_, ServerManager>,
+    loader: ServerLoaderKind,
+    mc_version: String,
+) -> Result<Vec<String>, String> {
+    manager.fetch_loader_versions(loader, mc_version).await
+}
+
+#[tauri::command]
+async fn create_server(
+    manager: State<'_, ServerManager>,
+    request: CreateServerRequest,
+) -> Result<(), String> {
+    manager.create_server(request).await
 }
 
 #[tauri::command]
@@ -209,6 +240,33 @@ async fn toggle_mod(
 }
 
 #[tauri::command]
+async fn discover_local_profiles(
+    manager: State<'_, ServerManager>,
+) -> Result<Vec<LocalProfileInfo>, String> {
+    Ok(manager.discover_local_profiles())
+}
+
+#[tauri::command]
+async fn compare_profile(
+    manager: State<'_, ServerManager>,
+    mods_dir: String,
+) -> Result<ProfileComparison, String> {
+    manager.compare_profile(mods_dir).await
+}
+
+#[tauri::command]
+async fn import_profile_mods(
+    manager: State<'_, ServerManager>,
+    mods_dir: String,
+    copy_files: Vec<String>,
+    disable_server_files: Vec<String>,
+) -> Result<ProfileImportResult, String> {
+    manager
+        .import_profile_mods(mods_dir, copy_files, disable_server_files)
+        .await
+}
+
+#[tauri::command]
 async fn get_backup_overview(
     manager: State<'_, ServerManager>,
 ) -> Result<BackupOverview, String> {
@@ -330,6 +388,12 @@ fn forward_events(app: AppHandle, manager: ServerManager) {
                 ServerEvent::Backup(status) => {
                     let _ = app.emit("server:backup", status);
                 }
+                ServerEvent::CreateProgress(progress) => {
+                    let _ = app.emit("server:create-progress", progress);
+                }
+                ServerEvent::SetupLog(log) => {
+                    let _ = app.emit("server:setup-log", log);
+                }
             }
         }
     });
@@ -385,6 +449,10 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            get_setup_status,
+            fetch_mc_versions,
+            fetch_loader_versions,
+            create_server,
             get_snapshot,
             refresh_info,
             start_server,
@@ -416,6 +484,9 @@ pub fn run() {
             restore_backup,
             open_backups_folder,
             open_external_url,
+            discover_local_profiles,
+            compare_profile,
+            import_profile_mods,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application");
