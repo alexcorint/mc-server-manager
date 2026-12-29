@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: desktop/pnpm-lock.yaml
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "."
+
+      - name: Install frontend dependencies
+        working-directory: desktop
+        run: pnpm install --frozen-lockfile
+
+      - name: Build and publish Tauri release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: desktop
+          tagName: v__VERSION__
+          releaseName: "mcserver manager v__VERSION__"
+          releaseBody: |
+            Instaladores de Windows x64 para **mcserver manager v__VERSION__**.
+
+            Consulta `desktop/CHANGELOG.md` para ver todos los cambios de esta versión.
+
+            > **Aviso:** al no estar firmado digitalmente, Windows SmartScreen mostrará *"Windows protegió su PC"*. Pulsa **Más información → Ejecutar de todas formas**.
+
+            **Requisito:** tener **Java** instalado en el `PATH`.
+          releaseDraft: true
+          prerelease: false
