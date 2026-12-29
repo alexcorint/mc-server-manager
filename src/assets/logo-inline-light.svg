@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 20 304 80" fill="none" role="img" aria-label="Server Manager">
+  <g transform="translate(10,10) scale(0.5)">
+    <g fill="#1C1917">
+      <path d="M 39.5 67.09 L 65.5 52.08 L 65.5 60.16 L 46.5 71.13 L 46.5 128.87 L 65.5 139.84 L 65.5 147.92 L 39.5 132.91 Z" />
+      <path d="M 39.5 67.09 L 65.5 82.1 L 65.5 90.19 L 39.5 75.17 Z" />
+      <path d="M 58.5 100 L 65.5 104.04 L 65.5 147.92 L 58.5 143.88 Z" />
+    </g>
+    <g fill="#1C1917" transform="translate(200,0) scale(-1,1)">
+      <path d="M 39.5 67.09 L 65.5 52.08 L 65.5 60.16 L 46.5 71.13 L 46.5 128.87 L 65.5 139.84 L 65.5 147.92 L 39.5 132.91 Z" />
+      <path d="M 39.5 67.09 L 65.5 82.1 L 65.5 90.19 L 39.5 75.17 Z" />
+      <path d="M 58.5 100 L 65.5 104.04 L 65.5 147.92 L 58.5 143.88 Z" />
+    </g>
+    <g fill="#047857">
+      <path d="M 77.5 43.13 L 100 30.14 L 122.5 43.13 L 122.5 51.21 L 100 38.22 L 77.5 51.21 Z" />
+      <path d="M 77.5 148.79 L 100 161.78 L 122.5 148.79 L 122.5 156.87 L 100 169.86 L 77.5 156.87 Z" />
+      <path d="M 77.5 88.99 L 100 101.98 L 122.5 88.99 L 122.5 97.07 L 103.5 108.04 L 103.5 125.07 L 100 127.09 L 96.5 125.07 L 96.5 108.04 L 77.5 97.07 Z" />
+      <path d="M 77.5 110.93 L 84.5 114.97 L 84.5 130.89 L 100 139.84 L 115.5 130.89 L 115.5 114.97 L 122.5 110.93 L 122.5 134.93 L 100 147.92 L 77.5 134.93 Z" />
+    </g>
+  </g>
+  <rect x="108" y="40" width="3" height="40" fill="#047857" />
+  <text x="126" y="69" fill="#1C1917" font-family="'Space Grotesk Variable','Space Grotesk',system-ui,sans-serif" font-size="25" font-weight="500" letter-spacing="0.01em">Server Manager</text>
+</svg>
