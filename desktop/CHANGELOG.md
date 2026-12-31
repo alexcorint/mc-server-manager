@@ -12,6 +12,7 @@ y este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 - Añadido `.gitignore` en `client/` y eliminados `node_modules/` y `dist/` del seguimiento de Git.
 
 ### Añadido
+- Archivo `LICENSE` añadido a la raíz del repositorio (`client/`).
 - Workflow de GitHub Actions (`.github/workflows/release.yml`) para compilar y crear borradores de release en Windows al publicar un tag `v*` o ejecutarlo manualmente.
 
 ## [0.2.0] - 2026-12-30
